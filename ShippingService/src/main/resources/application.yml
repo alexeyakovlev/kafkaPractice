@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: ShippingService
+
+  datasource:
+    url: jdbc:h2:mem:shippingdb
+    driver-class-name: org.h2.Driver
+    username: alex
+    password: password
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: shipping-group
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8083
+
+app:
+  kafka:
+    topic:
+      payed-orders: payed_orders
+      sent-orders: sent_orders
+    consumer:
+      group-id: shipping-group
+
+logging:
+  level:
+    com.example: DEBUG
+    org.springframework.kafka: INFO
